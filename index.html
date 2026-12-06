@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eceef1">
   <title>I.Marcho — Programming Projects</title>
   <meta name="description" content="Programming projects, browser tools, and reverse-engineering experiments by I.Marcho.">
   <style>
     :root {
-      --bg: #0b0f14;
-      --surface: #131a22;
-      --surface-hover: #19222d;
-      --border: #24303e;
-      --border-accent: #00a884;
-      --text: #e9edef;
-      --muted: #8696a0;
-      --accent: #00a884;
-      --accent-soft: rgba(0, 168, 132, 0.12);
+      --bg: #eceef1;
+      --surface: #ffffff;
+      --surface-hover: #f2f3f5;
+      --surface-subtle: #f7f8fa;
+      --border: #e0e2d9;
+      --text: #000000;
+      --muted: #676b5f;
+      --radius: 8px;
     }
 
     * {
@@ -26,157 +26,143 @@
 
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(0, 168, 132, 0.08), transparent 45%),
-        var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      line-height: 1.55;
-      padding: 48px 18px 64px;
+      line-height: 1.5;
+      padding: 48px 16px 64px;
       display: flex;
       justify-content: center;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
       width: 100%;
-      max-width: 640px;
+      max-width: 580px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
     }
 
-    /* Profile Header (Linktree-inspired) */
+    /* Profile Header (matched to linktr.ee/imarcho) */
     .profile {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .avatar {
-      width: 84px;
-      height: 84px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       background: var(--surface);
-      border: 2px solid var(--accent);
+      color: var(--text);
       display: grid;
       place-items: center;
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--accent);
+      letter-spacing: 0.03em;
       user-select: none;
     }
 
     .profile h1 {
-      font-size: 1.6rem;
+      font-size: 1.25rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
+      margin-top: 2px;
     }
 
     .tagline {
       color: var(--muted);
-      font-size: 0.96rem;
-      max-width: 460px;
+      font-size: 0.92rem;
+      max-width: 440px;
     }
 
     .quick-pills {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-top: 4px;
+      gap: 8px;
+      margin-top: 6px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
+      padding: 8px 16px;
+      border-radius: var(--radius);
       background: var(--surface);
-      border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
       font-size: 0.85rem;
-      font-weight: 500;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+      font-weight: 600;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
     .pill:hover {
       background: var(--surface-hover);
-      border-color: var(--accent);
       transform: translateY(-1px);
-    }
-
-    .pill--accent {
-      background: var(--accent-soft);
-      border-color: rgba(0, 168, 132, 0.4);
-      color: #5eead4;
     }
 
     /* Section Header */
     .section-label {
-      font-size: 0.78rem;
-      font-weight: 600;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--muted);
-      padding-left: 4px;
-      margin-bottom: -14px;
+      margin-top: 4px;
+      margin-bottom: -10px;
     }
 
-    /* Project Cards */
+    /* Project Cards & Linktree-style Buttons */
     .projects {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: var(--radius);
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .card:hover {
-      border-color: #36475a;
+      gap: 12px;
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 1.12rem;
-      font-weight: 650;
+      font-size: 1.05rem;
+      font-weight: 700;
       color: var(--text);
     }
 
     .badge {
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(0, 168, 132, 0.3);
-      white-space: nowrap;
+      background: var(--bg);
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .card-desc {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .tags {
@@ -186,40 +172,37 @@
     }
 
     .tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 500;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
+      background: var(--bg);
       border-radius: 6px;
-      padding: 2px 8px;
+      padding: 3px 8px;
     }
 
-    /* Linktree-style stacked action buttons */
     .card-links {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 2px;
+      margin-top: 4px;
     }
 
     .link-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--border);
+      padding: 13px 16px;
+      border-radius: var(--radius);
+      background: var(--bg);
       color: var(--text);
       text-decoration: none;
       font-size: 0.9rem;
-      font-weight: 500;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+      font-weight: 600;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
     .link-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
+      background: #e2e5e9;
       transform: translateY(-1px);
     }
 
@@ -229,20 +212,20 @@
     }
 
     .link-btn:hover span.arrow {
-      color: var(--accent);
+      color: var(--text);
     }
 
-    /* Placeholder Card */
+    /* Placeholder */
     .card--muted {
-      border-style: dashed;
-      opacity: 0.75;
+      background: rgba(255, 255, 255, 0.55);
       text-align: center;
-      padding: 18px;
+      padding: 16px;
     }
 
     .card--muted p {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      font-weight: 500;
     }
 
     /* Footer */
@@ -254,7 +237,8 @@
     }
 
     footer a {
-      color: var(--accent);
+      color: var(--text);
+      font-weight: 600;
       text-decoration: none;
     }
 
@@ -269,13 +253,13 @@
       <div class="avatar" aria-hidden="true">IM</div>
       <h1>I.Marcho</h1>
       <p class="tagline">
-        Programming projects, browser automation, and reverse-engineering tools.
+        Programming projects, browser automation &amp; reverse-engineering tools.
       </p>
       <div class="quick-pills">
         <a class="pill" href="https://github.com/i-marcho" target="_blank" rel="noopener noreferrer">
           GitHub Profile
         </a>
-        <a class="pill pill--accent" href="https://linktr.ee/imarcho" target="_blank" rel="noopener noreferrer">
+        <a class="pill" href="https://linktr.ee/imarcho" target="_blank" rel="noopener noreferrer">
           Linktree (All Other Links)
         </a>
       </div>
@@ -316,12 +300,12 @@
       </article>
 
       <div class="card card--muted">
-        <p>More coding projects &amp; web tools will be listed here soon.</p>
+        <p>More coding projects &amp; web tools coming soon.</p>
       </div>
     </section>
 
     <footer>
-      Built by <a href="https://linktr.ee/imarcho" target="_blank" rel="noopener noreferrer">I.Marcho</a>
+      <a href="https://linktr.ee/imarcho" target="_blank" rel="noopener noreferrer">I.Marcho</a>
       · Hosted on GitHub Pages
     </footer>
   </main>
